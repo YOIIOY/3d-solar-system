@@ -1,0 +1,17 @@
+# 日志文件
+*.log
+
+# 测试报告
+test-reports/
+
+# 开发日志
+main-log.md
+
+# Claude 内部文件
+.claude/
+
+# 构建输出
+dist/
+
+# 临时备份
+working-backup.html

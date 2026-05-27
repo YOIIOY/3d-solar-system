@@ -1,0 +1,355 @@
+/* ================================================================
+   SOLAR SYSTEM - CSS
+   ================================================================ */
+
+/* ---------- GLOBAL RESET ---------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  background: #000;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+canvas {
+  display: block;
+}
+
+/* ---------- LOADING SCREEN ---------- */
+#loading {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  transition: opacity 0.8s ease;
+  pointer-events: all;
+}
+
+#loading.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-text {
+  color: #fff;
+  font-size: 24px;
+  letter-spacing: 4px;
+  animation: loading-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes loading-pulse {
+  0%, 100% { opacity: 0.3; }
+  50%      { opacity: 1.0; }
+}
+
+/* ---------- INFO PANEL ---------- */
+#info-panel {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  padding: 20px 24px 18px;
+  color: #ccc;
+  font-size: 13px;
+  line-height: 1.6;
+  min-width: 260px;
+  max-width: 340px;
+  transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1),
+              opacity 0.35s ease;
+  transform: translateX(0);
+  opacity: 1;
+}
+
+#info-panel.hidden {
+  transform: translateX(calc(100% + 40px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.info-header {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+  padding-right: 24px;
+}
+
+.info-body {
+  /* container for dynamic content */
+}
+
+.info-body p {
+  margin: 0;
+  color: #aaa;
+}
+
+/* ---- Close button ---- */
+.info-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: #aaa;
+  font-size: 18px;
+  line-height: 1;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+}
+
+.info-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+/* ---- Planet name in panel ---- */
+.info-planet-name {
+  margin-bottom: 10px;
+}
+
+.info-name-zh {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 2px;
+}
+
+.info-name-en {
+  display: block;
+  font-size: 12px;
+  color: #888;
+  letter-spacing: 1px;
+  margin-top: 1px;
+}
+
+/* ---- Info table ---- */
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.info-table td {
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: #bbb;
+}
+
+.info-table td.info-label {
+  color: #888;
+  width: 50px;
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.info-label {
+  color: #888;
+  font-size: 11px;
+  display: inline-block;
+}
+
+/* ---- Description text ---- */
+.info-desc {
+  font-size: 12px;
+  color: #bbb;
+  line-height: 1.7;
+  margin-bottom: 6px !important;
+}
+
+/* ---- Moons line ---- */
+.info-moons {
+  font-size: 12px;
+  color: #999;
+  margin-top: 4px !important;
+}
+
+/* ---------- SPEED CONTROL ---------- */
+#speed-control {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 12px 18px;
+  color: #ccc;
+  font-size: 13px;
+}
+
+#speed-control label {
+  white-space: nowrap;
+  color: #ccc;
+  font-size: 13px;
+}
+
+#speed-slider {
+  width: 100px;
+  cursor: pointer;
+  accent-color: #4488ff;
+}
+
+#speed-value {
+  color: #fff;
+  font-weight: 600;
+  min-width: 36px;
+  text-align: right;
+}
+
+/* ---------- PLANET LABELS (CSS2D) ---------- */
+.planet-label {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  pointer-events: none;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.85),
+               0 0 20px rgba(0, 0, 0, 0.6);
+  user-select: none;
+  white-space: nowrap;
+  letter-spacing: 1px;
+  transition: opacity 0.2s ease;
+}
+
+/* ---------- PLANET SELECT + FOCUS BUTTON ---------- */
+#planet-select {
+  background: rgba(255,255,255,0.1);
+  color: #ccc;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+  cursor: pointer;
+  max-width: 100px;
+}
+#planet-select option {
+  background: #1a1a2e;
+  color: #ccc;
+}
+#focus-btn {
+  background: rgba(255,255,255,0.08);
+  color: #ccc;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 6px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s, color 0.2s;
+}
+#focus-btn:hover {
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+}
+
+#pause-btn {
+  background: rgba(255,255,255,0.08);
+  color: #ccc;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 6px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s, color 0.2s;
+  line-height: 1;
+}
+#pause-btn:hover {
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+}
+
+/* ---------- TOOLTIP (follows mouse) ---------- */
+.planet-tooltip {
+  position: fixed;
+  z-index: 200;
+  pointer-events: none;
+  display: none;
+  padding: 6px 12px;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  transform: translate(0, -100%);
+}
+
+/* ---------- SPEED ADJUST BUTTONS ---------- */
+.speed-btn {
+  background: rgba(255,255,255,0.08);
+  color: #ccc;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 4px;
+  padding: 2px 5px;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+  transition: background 0.2s, color 0.2s;
+  min-width: 20px;
+}
+.speed-btn:hover {
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+}
+
+/* ---- Speed preset (jump-to) buttons ---- */
+.preset-btn {
+  font-size: 11px;
+  padding: 2px 6px;
+  background: rgba(68, 136, 255, 0.12);
+  border-color: rgba(68, 136, 255, 0.25);
+}
+.preset-btn:hover {
+  background: rgba(68, 136, 255, 0.28);
+  color: #fff;
+}
+
+/* ---------- SIMULATED TIME ---------- */
+#sim-time {
+  color: #aac;
+  font-size: 12px;
+  font-family: 'Consolas', 'Courier New', monospace;
+  min-width: 80px;
+  text-align: center;
+  margin-left: 4px;
+  letter-spacing: 0.5px;
+}
+
+/* ---- Local time in info panel ---- */
+.info-localtime {
+  font-size: 13px;
+  color: #ffcc88;
+  margin-top: 6px !important;
+  font-family: 'Consolas', 'Courier New', monospace;
+}
